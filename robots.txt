@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Sitemap: https://docs.sigmashake.com/sitemap.xml
+Sitemap: https://sigmashake.com/sitemap.xml
+Sitemap: https://hub.sigmashake.com/sitemap.xml
+
+# SigmaShake Documentation
+# Community Rules: https://hub.sigmashake.com
+# Website: https://sigmashake.com

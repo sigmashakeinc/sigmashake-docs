@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunksigmashake_docs=globalThis.webpackChunksigmashake_docs||[]).push([[487],{487(s,e,a){a.d(e,{createArchitectureServices:()=>c.S});var c=a(7159);a(9637)}}]);

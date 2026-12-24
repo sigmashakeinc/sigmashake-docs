@@ -1,0 +1,1 @@
+(globalThis.webpackChunksigmashake_docs=globalThis.webpackChunksigmashake_docs||[]).push([[1816],{1816(){}}]);

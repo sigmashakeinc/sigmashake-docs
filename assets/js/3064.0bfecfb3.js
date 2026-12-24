@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunksigmashake_docs=globalThis.webpackChunksigmashake_docs||[]).push([[3064],{3064(s,a,e){e.d(a,{createWardleyServices:()=>c.J});var c=e(6242);e(9637)}}]);

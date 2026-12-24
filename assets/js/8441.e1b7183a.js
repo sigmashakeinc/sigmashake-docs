@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunksigmashake_docs=globalThis.webpackChunksigmashake_docs||[]).push([[8441],{8441(s,a,e){e.d(a,{createInfoServices:()=>c.v});var c=e(9620);e(9637)}}]);

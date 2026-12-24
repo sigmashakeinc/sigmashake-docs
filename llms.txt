@@ -1,0 +1,70 @@
+# SigmaShake Documentation
+> Complete documentation for SigmaShake — governance rules for AI agents
+
+## What is SigmaShake?
+SigmaShake is a rule engine that evaluates AI agent tool calls against declarative governance rules before execution. Designed for low-latency local evaluation at the tool-call boundary, including FORCE safe alternatives.
+
+## Documentation Pages
+- Introduction: https://docs.sigmashake.com/
+- Getting Started: https://docs.sigmashake.com/getting-started
+- Agent Install Guide: https://docs.sigmashake.com/agent-install-guide
+- Agent skill: https://docs.sigmashake.com/agent-skill
+- Agent skill (raw markdown): https://docs.sigmashake.com/skills/sigmashake/SKILL.md
+- Rule Syntax Reference: https://docs.sigmashake.com/rule-syntax
+- Operator Reference: https://docs.sigmashake.com/operators
+- Field Reference: https://docs.sigmashake.com/fields
+- CLI Reference: https://docs.sigmashake.com/cli
+- Dashboard Guide: https://docs.sigmashake.com/dashboard
+- MCP Server: https://docs.sigmashake.com/mcp
+- Grok Bot / SigmaShake Guardrails: https://docs.sigmashake.com/grok-bot
+- Architecture: https://docs.sigmashake.com/architecture
+- Client Adapters: https://docs.sigmashake.com/adapters
+- Evaluation Deep Dive: https://docs.sigmashake.com/evaluation
+- Writing Rules Guide: https://docs.sigmashake.com/writing-rules
+- Claude Code Integration: https://docs.sigmashake.com/claude-code-integration
+- Rules Hub: https://docs.sigmashake.com/hub
+
+## Platform Components
+- Landing page: https://sigmashake.com
+- Rules Hub (browse/search/download rules): https://hub.sigmashake.com
+- MCP Server local stdio: ssg mcp-server (Grok Bot: ssg mcp-server --client=grok-bot). The hosted MCP service is retired.
+- Grok Bot install: https://grok.sigmashake.com
+- Latest CLI version and checksums: https://download.sigmashake.com/cli/latest.json and https://download.sigmashake.com/cli/latest/checksums.sha256
+- Support and bug reports: https://support.sigmashake.com (security reports: security@sigmashake.com)
+- Docker image: https://github.com/orgs/sigmashakeinc/packages/container/package/ssg
+
+## Install
+Agents (no TTY) — the consent flag is required, or the installer fails closed:
+```bash
+curl -fsSL https://install.sigmashake.com | sh -s -- -y
+```
+Then follow https://docs.sigmashake.com/agent-install-guide (`ssg_onboard`, or `ssg init --smart --client=<host>`).
+Human install: `curl -fsSL https://install.sigmashake.com | sh`
+Docker / GHCR: `docker run --rm ghcr.io/sigmashakeinc/ssg:1.0.7 --version`
+
+## MCP Integration
+```json
+{"mcpServers": {"sigmashake-guardrails": {"command": "ssg", "args": ["mcp-server"]}}}
+```
+
+## Rule Syntax (Quick Reference)
+```
+rule block-dangerous-commands {
+  priority 100
+  severity error
+  DENY execution
+  IF command CONTAINS "rm -rf"
+  MESSAGE "Destructive command blocked."
+}
+```
+
+Fields: command, path, content, tool, input.<key>
+Operators: CONTAINS, EQUALS, STARTS_WITH, ENDS_WITH, GLOB, REGEX, WORD, LINE_CONTAINS, LINE_REGEX
+Decisions: ALLOW, DENY (runtime: block), ASK, FORCE, LOG, SHADOW
+FORCE refuses the original risky action and returns a safe substitute or required safer path for the agent to use next.
+Targets: execution, read, write, edit, search, agent, network, any
+
+## Pricing
+- ssg and SigmaShake Desktop are free and open source (Apache-2.0). ssg 1.3.1 needs no license, no subscription and no sign-in. Source: https://github.com/sigmashakeinc/sigmashake
+- Desktop for Linux x64 (1.0.16) is released and free. The macOS and Windows free builds are not released yet; their current installers may still ask for a sign-in.
+- Enterprise help (SSO/SAML, team policy sharing, on-prem deployment, custom adapter development): contact sales. Support has best-effort response targets, not an SLA.
